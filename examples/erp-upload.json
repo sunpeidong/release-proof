@@ -1,0 +1,63 @@
+{
+  "title": "采购入库附件验收（虚构示例）",
+  "since": "2026-12-14T09:00:00+08:00",
+  "checks": [
+    {
+      "id": "running-version",
+      "label": "正式环境运行候选版本",
+      "scope": {"environment": "production", "revision": "demo-17"}
+    },
+    {
+      "id": "form-visible",
+      "label": "采购角色可打开附件区",
+      "scope": {"environment": "production", "revision": "demo-17", "surface": "web", "role": "purchasing"}
+    },
+    {
+      "id": "attachment-readback",
+      "label": "上传、保存并重新打开附件",
+      "scope": {"environment": "production", "revision": "demo-17", "surface": "web", "role": "purchasing"}
+    },
+    {
+      "id": "mobile-approval",
+      "label": "移动端主管收到审批",
+      "scope": {"environment": "production", "revision": "demo-17", "surface": "physical-device", "role": "supervisor"}
+    }
+  ],
+  "observations": [
+    {
+      "check": "running-version",
+      "scope": {"environment": "production", "revision": "demo-17"},
+      "observed_at": "2026-12-14T09:04:00+08:00",
+      "outcome": "pass",
+      "source": "部署记录 demo-deploy-17 与运行版本标识一致。"
+    },
+    {
+      "check": "form-visible",
+      "scope": {"environment": "production", "revision": "demo-17", "surface": "web", "role": "purchasing"},
+      "observed_at": "2026-12-14T09:06:00+08:00",
+      "outcome": "pass",
+      "source": "浏览器记录 demo-ui-01 显示采购角色打开入库详情并看到附件区。"
+    },
+    {
+      "check": "attachment-readback",
+      "scope": {"environment": "staging", "revision": "demo-17", "surface": "web", "role": "purchasing"},
+      "observed_at": "2026-12-14T09:12:00+08:00",
+      "outcome": "pass",
+      "source": "测试环境记录 demo-inbound-23 重新打开后可以读取测试附件。"
+    },
+    {
+      "check": "mobile-approval",
+      "scope": {"environment": "production", "revision": "demo-17", "surface": "emulator", "role": "supervisor"},
+      "observed_at": "2026-12-14T09:16:00+08:00",
+      "outcome": "pass",
+      "source": "模拟设备记录 demo-approval-04 显示测试审批通知。"
+    },
+    {
+      "check": "mobile-approval",
+      "scope": {"environment": "production", "revision": "demo-17", "surface": "physical-device", "role": "supervisor"},
+      "observed_at": "2026-12-14T09:18:00+08:00",
+      "outcome": "blocked",
+      "source": "验收时无法使用主管的移动设备，需要用授权测试记录验证收件。"
+    }
+  ]
+}

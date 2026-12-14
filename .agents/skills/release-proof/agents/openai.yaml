@@ -1,0 +1,4 @@
+interface:
+  display_name: "Release Proof"
+  short_description: "Verify release results against actual evidence"
+  default_prompt: "Use $release-proof to verify what passed in this release and list any remaining acceptance checks."
